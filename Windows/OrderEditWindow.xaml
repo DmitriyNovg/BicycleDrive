@@ -1,0 +1,66 @@
+﻿<Window x:Class="BicycleDrive.Windows.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление заказа"
+        Height="560" Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Icon="/Images/icon.ico">
+
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}" Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TxtTitle" Grid.Row="0" Text="Добавление заказа"
+                   Style="{StaticResource HeaderStyle}"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- ID заказа: скрыт при добавлении, readonly при редактировании -->
+                <TextBlock x:Name="LblId" Text="ID заказа:" Visibility="Collapsed"/>
+                <TextBox x:Name="TxtId" Height="28" Padding="5" IsReadOnly="True"
+                         Background="LightGray" Margin="0,3,0,12" Visibility="Collapsed"/>
+
+                <TextBlock Text="Дата заказа *:"/>
+                <DatePicker x:Name="DpOrderDate" Height="28" Margin="0,3,0,12"/>
+
+                <TextBlock Text="Дата выдачи *:"/>
+                <DatePicker x:Name="DpDeliveryDate" Height="28" Margin="0,3,0,12"/>
+
+                <TextBlock Text="Адрес пункта выдачи *:"/>
+                <ComboBox x:Name="CmbPickupAddress" Height="28" Margin="0,3,0,12"/>
+
+                <TextBlock Text="Код получения:"/>
+                <TextBox x:Name="TxtPickupCode" Height="28" Padding="5" Margin="0,3,0,12"/>
+
+                <TextBlock Text="Статус заказа *:"/>
+                <ComboBox x:Name="CmbStatus" Height="28" Margin="0,3,0,12">
+                    <ComboBoxItem Content="Новый" IsSelected="True"/>
+                    <ComboBoxItem Content="Завершен"/>
+                </ComboBox>
+
+                <TextBlock Text="ФИО клиента:"/>
+                <TextBox x:Name="TxtClientFullName" Height="28" Padding="5" Margin="0,3,0,12"/>
+
+                <TextBlock Text="Состав заказа (артикул, количество через запятую):"
+                           Margin="0,10,0,5"/>
+                <TextBox x:Name="TxtOrderItems" Height="80" Padding="5"
+                         TextWrapping="Wrap" AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         ToolTip="Формат: А112Т4, 2&#10;G843H5, 1"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Сохранить" Style="{StaticResource AccentButton}"
+                    Width="140" Click="BtnSave_Click" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Width="120" Padding="20,10"
+                    Background="{StaticResource SecondaryBackgroundBrush}"
+                    Foreground="White" BorderThickness="0" Cursor="Hand"
+                    Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

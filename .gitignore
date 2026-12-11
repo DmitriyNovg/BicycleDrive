@@ -1,0 +1,32 @@
+﻿# Резервные копии БД
+*.bak
+*.mdf
+*.ldf
+
+# Папки сборки
+bin/
+obj/
+Debug/
+Release/
+
+# Файлы Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# NuGet
+packages/
+*.nupkg
+
+# Файлы тестирования
+TestResults/
+
+# Резервные копии
+*.backup
+*~
+
+# Системные файлы
+Thumbs.db
+.DS_Store
